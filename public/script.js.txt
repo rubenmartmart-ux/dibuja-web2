@@ -1,0 +1,60 @@
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let dibujando = false;
+
+function posCanvas(evt) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (evt.touches ? evt.touches[0].clientX : evt.clientX) - rect.left,
+    y: (evt.touches ? evt.touches[0].clientY : evt.clientY) - rect.top
+  };
+}
+
+canvas.addEventListener("mousedown", e => {
+  dibujando = true;
+  const p = posCanvas(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+
+canvas.addEventListener("mousemove", e => {
+  if (!dibujando) return;
+  const p = posCanvas(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+
+canvas.addEventListener("mouseup", () => dibujando = false);
+
+canvas.addEventListener("touchstart", e => {
+  e.preventDefault();
+  dibujando = true;
+  const p = posCanvas(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+
+canvas.addEventListener("touchmove", e => {
+  e.preventDefault();
+  if (!dibujando) return;
+  const p = posCanvas(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+
+canvas.addEventListener("touchend", () => dibujando = false);
+
+
+document.getElementById("enviar").addEventListener("click", async () => {
+  const img = canvas.toDataURL("image/png");
+
+  await fetch("/guardar", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ imagen: img })
+  });
+
+  alert("¡Dibujo enviado!");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});

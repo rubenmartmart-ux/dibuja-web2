@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dibuja aquí</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Dibuja con el dedo o el ratón</h2>
+
+<canvas id="canvas" width="600" height="400"></canvas>
+
+<button id="enviar">Enviar dibujo</button>
+
+<script src="script.js"></script>
+</body>
+</html>
